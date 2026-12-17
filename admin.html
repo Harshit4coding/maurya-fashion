@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maurya Fashion — Admin Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .pin-gate {
+      max-width: 380px;
+      margin: 4rem auto;
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+    }
+    .pin-input {
+      width: 100%;
+      padding: 0.9rem;
+      margin: 1rem 0;
+      font-size: 1.25rem;
+      text-align: center;
+      letter-spacing: 0.35em;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .admin-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .admin-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+    .photo-picker-label {
+      display: block;
+      padding: 1.25rem;
+      border: 1px dashed var(--gold);
+      background: var(--surface);
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .photo-previews {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    .photo-previews img {
+      width: 68px;
+      height: 90px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .size-checks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    .size-check-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+    .live-item {
+      display: flex;
+      gap: 0.9rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    .live-item img {
+      width: 60px;
+      height: 80px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .live-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .live-item-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .live-item-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 0.2rem 0 0.5rem;
+    }
+    .live-item-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-sm.danger {
+      border-color: #c0392b;
+      color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <header class="admin-header">
+      <span class="brand-logo">MAURYA FASHION</span>
+      <a href="index.html" class="btn-sm" style="text-decoration:none;">View Store</a>
+    </header>
+
+    <!-- PIN Gate -->
+    <section class="pin-gate" id="pin-gate">
+      <p class="section-eyebrow">ADMIN ACCESS</p>
+      <h1 style="font-family:var(--font-display);font-size:1.5rem;">Enter Studio PIN</h1>
+      <form id="pin-form">
+        <input type="password" inputmode="numeric" id="pin-input" class="pin-input" placeholder="••••" required />
+        <button type="submit" class="btn-primary btn-full">Unlock Dashboard</button>
+      </form>
+      <p id="pin-error" style="color:#c0392b;font-size:0.8125rem;margin-top:0.75rem;" hidden>Incorrect PIN. Please try again.</p>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <main id="admin-dashboard" hidden>
+      <section class="admin-card">
+        <h2>Publish New Outfit</h2>
+        <form id="publish-form" class="checkout-form">
+          <div class="form-group">
+            <label for="prod-photos">1. Select Photos (Front &amp; Back)</label>
+            <label class="photo-picker-label" for="prod-photos">
+              Tap to choose photos from gallery
+            </label>
+            <input type="file" id="prod-photos" accept="image/*" multiple hidden required />
+            <div class="photo-previews" id="photo-previews"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-name">2. Outfit Name</label>
+            <input type="text" id="prod-name" required placeholder="e.g. Zari Chanderi Kurti Set" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-price">3. Price (&#8377;)</label>
+            <input type="number" id="prod-price" inputmode="numeric" min="1" required placeholder="e.g. 2499" />
+          </div>
+
+          <div class="form-group">
+            <label for="prod-category">4. Category</label>
+            <select id="prod-category" class="buyer-select" style="width:100%;padding:0.75rem;" required>
+              <option value="Kurtis & Ethnic">Kurtis &amp; Ethnic</option>
+              <option value="Sarees">Sarees</option>
+              <option value="Western & Co-ords">Western &amp; Co-ords</option>
+              <option value="Dresses">Dresses</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>5. Available Sizes</label>
+            <div class="size-checks">
+              <label class="size-check-label"><input type="checkbox" name="sizes" value="Free Size" /> Free Size</label>
+              <label class="size-check-label"><input type="checkbox" name="sizes" value="S" checked /> S</label>
+              <label class="size-check-label"><input type="checkbox" name="sizes" value="M" checked /> M</label>
+              <label class="size-check-label"><input type="checkbox" name="sizes" value="L" checked /> L</label>
+              <label class="size-check-label"><input type="checkbox" name="sizes" value="XL" checked /> XL</label>
+              <label class="size-check-label"><input type="checkbox" name="sizes" value="XXL" /> XXL</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-desc">6. Fabric / Short Note (Optional)</label>
+            <textarea id="prod-desc" rows="2" placeholder="e.g. Pure Chanderi silk-cotton with palazzo"></textarea>
+          </div>
+
+          <button type="submit" id="publish-btn" class="btn-primary btn-full">Publish to Website</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2>Live Website Inventory</h2>
+        <div id="live-products-list">
+          <p style="font-size:0.875rem;color:var(--text-muted);">Loading live products...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    const ADMIN_PIN = '1234';
+
+    const pinGate = document.getElementById('pin-gate');
+    const pinForm = document.getElementById('pin-form');
+    const pinInput = document.getElementById('pin-input');
+    const pinError = document.getElementById('pin-error');
+    const dashboard = document.getElementById('admin-dashboard');
+
+    const photosInput = document.getElementById('prod-photos');
+    const photoPreviews = document.getElementById('photo-previews');
+    const publishForm = document.getElementById('publish-form');
+    const publishBtn = document.getElementById('publish-btn');
+    const liveList = document.getElementById('live-products-list');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    pinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === ADMIN_PIN) {
+        pinGate.hidden = true;
+        dashboard.hidden = false;
+        loadLiveProducts();
+      } else {
+        pinError.hidden = false;
+      }
+    });
+
+    photosInput.addEventListener('change', () => {
+      photoPreviews.innerHTML = '';
+      Array.from(photosInput.files).forEach((file) => {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        photoPreviews.appendChild(img);
+      });
+    });
+
+    async function compressImage(file, maxBytes = 150 * 1024) {
+      const bitmap = await createImageBitmap(file);
+      const maxDim = 1200;
+      let { width, height } = bitmap;
+      if (width > maxDim || height > maxDim) {
+        const ratio = Math.min(maxDim / width, maxDim / height);
+        width = Math.round(width * ratio);
+        height = Math.round(height * ratio);
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(bitmap, 0, 0, width, height);
+
+      let quality = 0.82;
+      let blob = await new Promise((res) => canvas.toBlob(res, 'image/webp', quality));
+      if (!blob) {
+        blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', quality));
+      }
+
+      while (blob && blob.size > maxBytes && quality > 0.35) {
+        quality -= 0.12;
+        blob = await new Promise((res) => canvas.toBlob(res, blob.type, quality));
+      }
+      return blob;
+    }
+
+    publishForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const files = Array.from(photosInput.files);
+      if (files.length === 0) {
+        showToast('Please select at least 1 photo');
+        return;
+      }
+
+      const selectedSizes = Array.from(document.querySelectorAll('input[name="sizes"]:checked')).map((c) => c.value);
+      if (selectedSizes.length === 0) {
+        showToast('Please select at least 1 size');
+        return;
+      }
+
+      publishBtn.disabled = true;
+      publishBtn.textContent = 'Compressing & Uploading...';
+
+      try {
+        const publicUrls = [];
+        for (let i = 0; i < files.length; i++) {
+          const compressed = await compressImage(files[i]);
+          const ext = compressed.type === 'image/webp' ? 'webp' : 'jpg';
+          const filePath = `outfit-${Date.now()}-${i}.${ext}`;
+
+          const { error: uploadError } = await supabaseClient.storage
+            .from('products')
+            .upload(filePath, compressed, { contentType: compressed.type, upsert: false });
+
+          if (uploadError) throw uploadError;
+
+          const { data: urlData } = supabaseClient.storage.from('products').getPublicUrl(filePath);
+          publicUrls.push(urlData.publicUrl);
+        }
+
+        const payload = {
+          name: document.getElementById('prod-name').value.trim(),
+          price: Number(document.getElementById('prod-price').value),
+          category: document.getElementById('prod-category').value,
+          sizes: selectedSizes,
+          status: 'In Stock',
+          description: document.getElementById('prod-desc').value.trim() || 'Curated women\'s wear piece from Maurya Fashion.',
+          images: publicUrls
+        };
+
+        const { error: insertError } = await supabaseClient.from('products').insert([payload]);
+        if (insertError) throw insertError;
+
+        publishForm.reset();
+        photoPreviews.innerHTML = '';
+        showToast('Published to website!');
+        loadLiveProducts();
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'Upload failed');
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = 'Publish to Website';
+      }
+    });
+
+    async function loadLiveProducts() {
+      const { data, error } = await supabaseClient
+        .from('products')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        liveList.innerHTML = `<p style="color:#c0392b;font-size:0.875rem;">Error: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        liveList.innerHTML = '<p style="font-size:0.875rem;color:var(--text-muted);">No live products yet.</p>';
+        return;
+      }
+
+      liveList.innerHTML = data
+        .map(
+          (item) => `
+          <div class="live-item">
+            <img src="${(item.images && item.images[0]) || ''}" alt="${item.name}" />
+            <div class="live-item-info">
+              <div class="live-item-title">${item.name}</div>
+              <div class="live-item-meta">&#8377;${Number(item.price).toLocaleString('en-IN')} &bull; ${item.category} &bull; <strong>${item.status}</strong></div>
+              <div class="live-item-actions">
+                <button type="button" class="btn-sm" data-toggle="${item.id}" data-status="${item.status}">
+                  ${item.status === 'Sold Out' ? 'Back in Stock' : 'Mark Sold Out'}
+                </button>
+                <button type="button" class="btn-sm danger" data-delete="${item.id}">Delete</button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    liveList.addEventListener('click', async (e) => {
+      const toggleBtn = e.target.closest('[data-toggle]');
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.toggle;
+        const nextStatus = toggleBtn.dataset.status === 'Sold Out' ? 'In Stock' : 'Sold Out';
+        const { error } = await supabaseClient.from('products').update({ status: nextStatus }).eq('id', id);
+        if (error) return showToast(error.message);
+        showToast(`Marked ${nextStatus}`);
+        loadLiveProducts();
+        return;
+      }
+
+      const deleteBtn = e.target.closest('[data-delete]');
+      if (deleteBtn) {
+        const id = deleteBtn.dataset.delete;
+        const { error } = await supabaseClient.from('products').delete().eq('id', id);
+        if (error) return showToast(error.message);
+        showToast('Product deleted');
+        loadLiveProducts();
+      }
+    });
+  </script>
+</body>
+</html>

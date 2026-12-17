@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAURYA FASHION — Luxury Minimalist Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Glassmorphism Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand-logo" aria-label="Maurya Fashion Home">MAURYA FASHION</a>
+
+      <nav class="nav-links" aria-label="Product Categories">
+        <button class="nav-link active" data-category="All">All</button>
+        <button class="nav-link" data-category="Today's Drop">Today&rsquo;s Drop</button>
+        <button class="nav-link" data-category="Kurtis & Ethnic">Kurtis &amp; Ethnic</button>
+        <button class="nav-link" data-category="Sarees">Sarees</button>
+        <button class="nav-link" data-category="Western & Co-ords">Western &amp; Co-ords</button>
+        <button class="nav-link" data-category="Dresses">Dresses</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="bag-btn" id="open-bag-btn" aria-label="Open shopping bag">
+          <svg
+            class="bag-icon"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="bag-badge" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Width Editorial Hero Section -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">WOMEN&rsquo;S COLLECTION &mdash; DROP 04</p>
+        <h1 class="hero-title">
+          Architectural Form.<br />
+          <em>Quiet</em> Feminine Luxury.
+        </h1>
+        <p class="hero-subtitle">
+          Handloom Chanderi, fluid silks, and tailored contemporary silhouettes
+          crafted exclusively for women in small-batch runs.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#collection" class="btn-primary" id="shop-drop-btn">Shop Latest Drop</a>
+          <span class="hero-meta">Limited Edition &bull; Pan-India &amp; Worldwide Dispatch</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section class="collection" id="collection">
+      <div class="collection-header">
+        <div>
+          <p class="section-eyebrow">CURATED ARCHIVE</p>
+          <h2 class="section-title" id="collection-title">All Pieces</h2>
+        </div>
+        <p class="collection-count" id="collection-count">6 Pieces</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter by category">
+        <button class="filter-pill active" data-category="All" role="tab" aria-selected="true">All</button>
+        <button class="filter-pill" data-category="Today's Drop" role="tab" aria-selected="false">Today&rsquo;s Drop</button>
+        <button class="filter-pill" data-category="Kurtis & Ethnic" role="tab" aria-selected="false">Kurtis &amp; Ethnic</button>
+        <button class="filter-pill" data-category="Sarees" role="tab" aria-selected="false">Sarees</button>
+        <button class="filter-pill" data-category="Western & Co-ords" role="tab" aria-selected="false">Western &amp; Co-ords</button>
+        <button class="filter-pill" data-category="Dresses" role="tab" aria-selected="false">Dresses</button>
+      </div>
+
+      <div class="product-grid" id="product-grid" aria-live="polite">
+        <!-- Rendered by script.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo">MAURYA FASHION</span>
+        <p class="footer-tagline">Minimalist streetwear engineered with tailored restraint.</p>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; 2026 Maurya Fashion. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Your Bag</h2>
+      <button class="drawer-close" id="close-bag-btn" aria-label="Close shopping bag">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="bag-items">
+      <!-- Rendered by script.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="buyer-type-row">
+        <label for="bag-buyer-type">Buying as:</label>
+        <select id="bag-buyer-type" class="buyer-select">
+          <option value="Retail Customer">Retail Customer</option>
+          <option value="Reseller">Reseller</option>
+        </select>
+      </div>
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span id="bag-subtotal">&#8377;0</span>
+      </div>
+      <p class="shipping-note">Complimentary express shipping on orders over &#8377;7,500.</p>
+      <button class="btn-primary btn-full" id="checkout-btn" type="button">Complete Order on WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Checkout Modal -->
+  <div class="qv-backdrop" id="checkout-backdrop" aria-hidden="true"></div>
+  <div
+    class="checkout-modal"
+    id="checkout-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-modal-title"
+    aria-hidden="true"
+  >
+    <button class="qv-close" id="checkout-close-btn" type="button" aria-label="Close checkout">&times;</button>
+    <div class="checkout-modal-inner">
+      <p class="qv-eyebrow">WHATSAPP ORDER</p>
+      <h2 class="qv-title" id="checkout-modal-title">Delivery Details</h2>
+      <p class="qv-desc">Enter your details below to send your curated bag directly to our WhatsApp concierge.</p>
+
+      <form class="checkout-form" id="checkout-form">
+        <div class="form-group">
+          <label for="checkout-buyer-type">Buying as</label>
+          <select id="checkout-buyer-type" name="buyerType" class="buyer-select">
+            <option value="Retail Customer">Retail Customer</option>
+            <option value="Reseller">Reseller</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cust-name">Customer Name</label>
+          <input type="text" id="cust-name" name="name" required placeholder="e.g. Ananya Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="cust-phone">Phone Number</label>
+          <input type="tel" id="cust-phone" name="phone" required placeholder="e.g. +91 9883379315" />
+        </div>
+        <div class="form-group">
+          <label for="cust-address">Delivery Address &amp; Pincode</label>
+          <textarea id="cust-address" name="address" rows="3" required placeholder="House/Flat No., Street, City, Pincode"></textarea>
+        </div>
+        <button class="btn-primary btn-full" type="submit">Send Order on WhatsApp</button>
+      </form>
+
+      <div class="checkout-confirmation" id="checkout-confirmation" hidden>
+        <p class="confirmation-title">Order Ready on WhatsApp</p>
+        <p class="confirmation-text">
+          Your order summary has been opened in WhatsApp. Please tap send in WhatsApp to confirm with our team.
+        </p>
+        <button class="btn-secondary btn-full" id="checkout-done-btn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick-View Modal -->
+  <div class="qv-backdrop" id="qv-backdrop" aria-hidden="true"></div>
+  <div
+    class="qv-modal"
+    id="qv-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qv-title"
+    aria-hidden="true"
+  >
+    <button class="qv-close" id="qv-close-btn" aria-label="Close quick view">&times;</button>
+    <div class="qv-grid">
+      <div class="qv-gallery">
+        <div class="qv-main-media">
+          <img id="qv-main-img" class="qv-main-img" src="" alt="" />
+          <div class="img-fallback" id="qv-fallback">
+            <span class="fallback-monogram">MF</span>
+            <span class="fallback-label" id="qv-fallback-label">Maurya Fashion</span>
+          </div>
+        </div>
+        <div class="qv-thumbs" id="qv-thumbs" role="group" aria-label="Product views"></div>
+      </div>
+
+      <div class="qv-details">
+        <p class="qv-eyebrow" id="qv-eyebrow"></p>
+        <h2 class="qv-title" id="qv-title"></h2>
+        <p class="qv-price" id="qv-price"></p>
+        <p class="qv-desc" id="qv-desc"></p>
+
+        <div class="qv-fabric-box">
+          <span class="qv-fabric-label">Fabric &amp; Craft</span>
+          <p class="qv-fabric-text" id="qv-fabric"></p>
+        </div>
+
+        <div class="qv-size-section">
+          <span class="qv-size-label">Select Size</span>
+          <div class="size-pills" id="qv-sizes"></div>
+        </div>
+
+        <div class="qv-actions">
+          <button class="btn-primary btn-full" id="qv-add-btn">Add to Bag</button>
+          <a class="btn-secondary btn-full" id="qv-whatsapp-btn" target="_blank" rel="noopener noreferrer">
+            Order via WhatsApp
+          </a>
+          <div class="qv-reseller-utils">
+            <button class="btn-util" id="qv-copy-caption" type="button">Copy Caption</button>
+            <button class="btn-util" id="qv-download-photo" type="button">Download Photo</button>
+            <button class="btn-util" id="qv-copy-link" type="button">Copy Share Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
