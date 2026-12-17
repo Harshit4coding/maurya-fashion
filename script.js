@@ -170,20 +170,13 @@
               <span class="fallback-monogram">MF</span>
               <span class="fallback-label">${product.category}</span>
             </div>
-            <div class="card-utils">
-              <button type="button" class="card-util-btn" data-util="caption" data-id="${product.id}" title="Copy Caption" aria-label="Copy Caption">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
-              <button type="button" class="card-util-btn" data-util="download" data-id="${product.id}" title="Download Photo" aria-label="Download Photo">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              </button>
-              <button type="button" class="card-util-btn" data-util="link" data-id="${product.id}" title="Copy Share Link" aria-label="Copy Share Link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              </button>
-            </div>
           </div>
 
           <div class="product-info">
+            <div class="product-badges-mobile">
+              <span class="product-status ${statusClass}">${product.status}</span>
+              ${product.isTodaysDrop ? '<span class="todays-drop-badge">Today\'s Drop</span>' : ''}
+            </div>
             <div class="product-row">
               <h3 class="product-name">${product.name}</h3>
               <span class="product-price">${formatINR(product.price)}</span>
@@ -206,6 +199,18 @@
             </div>
 
             <button class="add-to-bag-btn" data-id="${product.id}">Add to Bag</button>
+
+            <div class="card-utils">
+              <button type="button" class="card-util-btn" data-util="caption" data-id="${product.id}" title="Copy Caption" aria-label="Copy Caption">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+              <button type="button" class="card-util-btn" data-util="download" data-id="${product.id}" title="Download Photo" aria-label="Download Photo">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <button type="button" class="card-util-btn" data-util="link" data-id="${product.id}" title="Copy Share Link" aria-label="Copy Share Link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </button>
+            </div>
           </div>
         </article>
       `;
